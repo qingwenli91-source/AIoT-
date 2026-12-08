@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>American Fast Food Tycoon</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game-container">
+<h1>🍔 American Fast Food Tycoon</h1><h2>美式速食餐廳經營遊戲</h2>
+<div class="status"><p>📅 第 <span id="day">1</span> 天</p><p>💰 資金：$<span id="money">500</span></p><p>⭐ 等級：<span id="level">1</span></p></div>
+<section><h2>🏪 我的美式速食餐廳</h2><button id="startBtn">開始營業</button><p id="message" aria-live="polite">請先點擊開始營業</p></section>
+<section><h2>⭐ 餐廳養成與設備升級</h2><h3 id="growthTitle"></h3><p id="expText"></p><div class="capacity-track"><div id="expBar" class="capacity-fill"></div></div><p>每完成一筆訂單 +10 EXP</p><div class="summary-grid"><div class="summary-tile">冷凍庫<strong id="freezerUpgradeInfo"></strong><button id="freezerUpgrade">升級</button></div><div class="summary-tile">冷藏庫<strong id="fridgeUpgradeInfo"></strong><button id="fridgeUpgrade">升級</button></div></div><p id="upgradeMessage" role="status"></p></section>
+<section><h2>📋 餐廳菜單 Menu</h2><div id="menuList"></div></section>
+<section><h2>❄️ 冷凍庫 Freezer</h2><p id="freezerCapacity"></p><div class="capacity-track"><div id="freezerBar" class="capacity-fill"></div></div><div id="freezerList" class="inventory-grid"></div></section>
+<section><h2>🥬 冷藏庫 Refrigerator</h2><p id="fridgeCapacity"></p><div class="capacity-track"><div id="fridgeBar" class="capacity-fill"></div></div><div id="fridgeList" class="inventory-grid"></div></section>
+<section><h2>🛒 食材採購系統</h2>
+<p>選擇食材及數量，採購成功後會立即入庫。</p>
+<div class="purchase-controls"><label for="purchaseItem">食材：</label><select id="purchaseItem"></select><label for="purchaseQty">數量：</label><input id="purchaseQty" type="number" min="1" max="999" step="1" value="5"><button id="purchaseBtn">確認採購</button></div>
+<p id="purchasePreview"></p><p id="purchaseMessage" role="status"></p>
+<h3>採購紀錄</h3><ul id="purchaseLog" class="purchase-log"><li>尚無採購紀錄</li></ul>
+</section>
+<section id="aiSection"><h2>🤖 AI 店長助手</h2><p>統計需求預測與規則式決策（非生成式 AI）</p><p id="aiBasis"></p><div class="ai-scroll"><table class="ai-table"><thead><tr><th>食材</th><th>庫存</th><th>預測</th><th>目標</th><th>缺口</th><th>建議買</th><th>成本</th></tr></thead><tbody id="aiRows"></tbody></table></div><p id="aiTotal"></p><ul id="aiAdvice" class="purchase-log"></ul><button id="aiRefresh">重新分析</button><button id="aiBuy">確認依建議採購</button><p id="aiMessage" role="status"></p></section>
+<section><h2>👤 客人點餐系統</h2><p id="customerOrder">目前沒有客人</p><button id="newOrderBtn" disabled>下一位客人</button><button id="completeOrderBtn" disabled>完成訂單</button><p id="orderWarning" role="status"></p></section>
+<section class="records"><h2>📊 今日營業紀錄</h2><p>完成訂單：<span id="orderCount">0</span> 筆</p><p>今日營業額：$<span id="revenue">0</span></p></section>
+<section id="dailySection"><h2>🌙 每日營業結算</h2>
+<p>每日租金 $35｜生菜最多損耗 2 份｜每種開封醬料最多損耗 1 份</p>
+<div class="summary-grid">
+<div class="summary-tile">今日營業額<strong id="dailyRevenue">$0</strong></div>
+<div class="summary-tile">今日採購支出<strong id="dailyPurchases">$0</strong></div>
+<div class="summary-tile">今日設備支出<strong id="dailyEquipment">$0</strong></div>
+<div class="summary-tile">預計租金<strong>$35</strong></div>
+<div class="summary-tile">今日已完成訂單<strong id="dailyOrders">0</strong></div>
+</div>
+<div class="action-row"><button id="endDayBtn" disabled>🌙 結束今天並結算</button><button id="saveBtn">💾 手動存檔</button><button id="resetBtn" class="danger-button">🗑️ 重新開始</button></div>
+<p id="dailyMessage" role="status"></p><p id="saveMessage" role="status"></p>
+<h3>📋 每日結算歷史</h3><ol id="dailyHistory" class="history-list"><li>尚無結算紀錄</li></ol>
+</section>
+<section id="finalDashboard"><h2>🏆 經營挑戰與績效儀表板</h2><p id="winStatus" role="status"></p><ul id="goals" class="history-list"></ul><div id="kpis" class="summary-grid"></div><h3>最近 14 天營業額與遊戲損益</h3><p>橘色：營業額｜藍色：損益（含負值）</p><svg id="trend" viewBox="0 0 640 260" role="img" aria-label="每日營業額與損益"></svg><h3>已記錄餐點銷售排行</h3><div id="ranking"></div><h3>實際採購紀錄（第七課起）</h3><div id="actualComparison"></div></section>
+<section><h2>🧪 人工與智慧採購對照實驗</h2><p>獨立模擬：兩組相同初始庫存、資金、租金、容量與固定需求序列。人工組採固定補貨目標；智慧組採前三日已完成銷售移動平均及安全庫存。結果不影響遊戲存檔。</p><label for="manualTarget">人工每項食材補貨目標：</label><input id="manualTarget" type="number" min="0" max="40" value="12"><button id="runExperiment">執行 14 天對照實驗</button><div id="experimentResult" class="ai-scroll"></div></section></main><script src="game.js"></script>
+</body></html>

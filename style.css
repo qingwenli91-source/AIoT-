@@ -1,0 +1,35 @@
+body{font-family:Arial,"Microsoft JhengHei",sans-serif;background:#fff3df;margin:0;text-align:center;color:#333}
+.game-container{max-width:900px;margin:35px auto;padding:25px;background:white;border-radius:20px;box-shadow:0 5px 20px #00000015}
+h1{color:#d35400}.status{display:flex;justify-content:space-around;flex-wrap:wrap;background:#ffe0b2;padding:15px;border-radius:12px}
+section{margin-top:25px;padding:20px;background:#fffaf2;border:1px solid #f2dfc5;border-radius:15px}
+button{background:#e67e22;color:white;border:none;padding:12px 20px;margin:6px;border-radius:10px;cursor:pointer;font-size:16px}
+button:hover:not(:disabled){background:#ca6f1e}button:disabled{background:#aaa;cursor:not-allowed}
+#menuList,.inventory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.menu-item,.inventory-item{background:#ffe7c2;padding:15px;border-radius:12px;font-weight:bold}
+.inventory-item.low{background:#ffdddd;color:#a02020}.inventory-item.empty{background:#f2d3d3;color:#8b1111}
+.inventory-item small{display:block;margin-top:6px;font-weight:normal}
+#customerOrder{font-size:20px;font-weight:bold;color:#c0392b}#orderWarning{color:#a02020;font-weight:bold}.records{background:#e8f7e8}
+@media(max-width:600px){.game-container{margin:10px;padding:12px}section{padding:12px}}
+
+.purchase-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.purchase-controls select,.purchase-controls input{padding:10px;border:1px solid #d8ad7c;border-radius:8px;font-size:16px}
+.purchase-controls input{width:75px}
+.capacity-track{height:14px;background:#e5e5e5;border-radius:20px;overflow:hidden;margin:8px auto 18px;max-width:600px}
+.capacity-fill{height:100%;width:0;background:#4a9bd1;transition:width .2s}
+#fridgeBar{background:#53a77b}
+#purchaseMessage{font-weight:bold;color:#a02020}
+.purchase-log{list-style:none;padding:0;max-height:180px;overflow:auto;text-align:left}
+.purchase-log li{padding:8px 12px;margin:5px 0;background:#fff0da;border-radius:8px}
+
+/* 第四課：每日結算 */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}
+.summary-tile{background:#fff1d9;border-radius:10px;padding:12px}
+.summary-tile strong{display:block;font-size:1.3rem;margin-top:6px}
+.summary-tile.loss{background:#ffe1dd}
+.summary-tile.gain{background:#e3f6e9}
+.history-list{text-align:left;max-height:220px;overflow:auto;padding-left:22px}
+.action-row{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+#dailyMessage,#saveMessage{font-weight:600;min-height:1.5em}
+
+#aiSection{background:#edf6ff;border-color:#b5d0ed}.ai-scroll{overflow-x:auto}.ai-table{width:100%;border-collapse:collapse;font-size:14px}.ai-table th,.ai-table td{padding:9px;border-bottom:1px solid #c9d9e8;white-space:nowrap}.ai-table th{background:#dbeafa}#aiTotal{font-weight:bold}#aiAdvice{text-align:left}
+body{background:#f4efe7;color:#263342} .game-container{max-width:1100px} section{background:#fff;border:1px solid #e1ded6;box-shadow:0 3px 12px #00000008} .status{position:sticky;top:0;z-index:2;background:#fff0d9;box-shadow:0 3px 12px #0001} #trend{width:100%;max-width:760px} .rank{text-align:left;margin:10px 0} .rankbar{height:9px;background:#e67e22;border-radius:5px} #winStatus{font-weight:bold;color:#256647} #manualTarget{width:70px} @media(max-width:600px){.game-container{padding:12px;margin:0}.status{position:static}section{padding:12px}}
